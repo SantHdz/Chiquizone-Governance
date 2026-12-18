@@ -39,6 +39,10 @@ Una pieza se multiplica por `temas × formatos × variantes`:
 - **Formatos:** `post` 1080×1350, `cuadrado` 1080×1080, `historia` 1080×1920.
 - **Variantes:** cambian solo lo que el manual deja mover (lado de los globos, giro de la foto, inicio de los banderines, chispas). La misma pieza y número de variante siempre dan la misma imagen.
 
+## Precio anterior y etiqueta en promos
+
+En la plantilla `promo`, el paquete acepta `antes` (precio anterior, sale tachado) y `etiqueta` (píldora junto al precio, por ejemplo "30% menos"). En CSV son las columnas `paquete_antes` y `paquete_etiqueta`. Úsalos solo con promociones confirmadas por Sant.
+
 ## Lo que el generador rechaza
 
 Temas o formatos que no existen, títulos sin exactamente una palabra en `*cursiva*`, títulos demasiado largos, emojis, `!!`, palabras en MAYÚSCULAS, promos sin nombre o precio, y la etiqueta "Montaje real" sobre una imagen generada con IA. Con `--forzar` dibuja de todos modos para ver el problema.

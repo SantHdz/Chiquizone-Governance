@@ -61,6 +61,7 @@ function leerCsv(txt) {
       paquete: o.paquete_nombre ? {
         nombre: o.paquete_nombre, edad: o.paquete_edad, precio: o.paquete_precio,
         detalle: o.paquete_detalle, incluye: lista(o.paquete_incluye),
+        antes: o.paquete_antes || undefined, etiqueta: o.paquete_etiqueta || undefined,
       } : undefined,
     };
   });
@@ -95,6 +96,7 @@ function validar(p) {
   if (p.foto_real && p.foto_generada) errores.push('una imagen generada con IA no puede llevar la etiqueta "Montaje real"');
   if (p.foto && !existsSync(resolve(base, p.foto)) && !existsSync(resolve(raiz, p.foto))) errores.push(`no encuentro la foto ${p.foto}`);
   if (p.plantilla === 'promo' && !(p.paquete?.nombre && p.paquete?.precio)) errores.push('la promo necesita paquete.nombre y paquete.precio');
+  if (/\p{Extended_Pictographic}/u.test((p.paquete?.etiqueta || '') + (p.paquete?.antes || ''))) errores.push('sin emojis en la etiqueta ni en el precio anterior');
   return errores;
 }
 

@@ -213,13 +213,15 @@ function promo(p) {
   <div style="zoom:${historia ? 1.22 : 1};width:${cuadrado ? 760 : 840}px;background:${card};border-radius:44px;padding:${cuadrado ? '40px 56px' : '56px 64px'};text-align:left;display:grid;gap:${cuadrado ? 18 : 26}px;
               box-shadow:0 2px 4px #17285114,0 22px 44px -16px #17285147;transform:rotate(${(r() - 0.5) * 1.6}deg)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
-      <span class="display" style="font-size:${cuadrado ? 62 : 74}px;color:${oscuro ? C.sol : C.frambuesa};line-height:1">${esc(pk.nombre || '')}</span>
+      <span class="display" style="font-size:${cuadrado ? 62 : 74}px;color:${oscuro ? C.sol : C.frambuesa};line-height:1;white-space:nowrap">${esc(pk.nombre || '')}</span>
       ${pk.edad ? `<span style="padding:10px 22px;border-radius:999px;background:${oscuro ? '#253D78' : '#EEF4EC'};font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">${esc(pk.edad)}</span>` : ''}
     </div>
     ${lista ? `<ul style="list-style:none;padding:0;display:grid;gap:14px;font-size:${cuadrado ? 28 : 31}px;font-weight:600">${lista}</ul>` : ''}
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:8px">
-      <div><div class="precio" style="font-size:${cuadrado ? 84 : 100}px">${esc(pk.precio || '')}</div>
+      <div>${pk.antes ? `<div class="lede" style="font-size:${cuadrado ? 30 : 34}px;font-weight:600;text-decoration:line-through;text-decoration-thickness:3px">Antes ${esc(pk.antes)}</div>` : ''}
+           <div class="precio" style="font-size:${cuadrado ? 84 : 100}px;${pk.antes ? `color:${oscuro ? C.sol : C.frambuesa}` : ''}">${esc(pk.precio || '')}</div>
            ${pk.detalle ? `<div class="lede" style="font-size:24px;margin-top:6px">${esc(pk.detalle)}</div>` : ''}</div>
+      ${pk.etiqueta ? `<span class="display" style="padding:14px 26px;border-radius:999px;background:${oscuro ? C.sol : C.frambuesa};color:${oscuro ? C.marino700 : '#FFFFFF'};font-size:${cuadrado ? 28 : 32}px;white-space:nowrap;margin-bottom:${pk.detalle ? 36 : 12}px">${esc(pk.etiqueta)}</span>` : ''}
     </div>
   </div></div>
   ${ctaHtml(pieza, tema)}
