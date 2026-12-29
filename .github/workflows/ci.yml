@@ -46,3 +46,20 @@ jobs:
       - name: Pruebas de agenda, precios y webhook
         run: npm test
         working-directory: bot
+
+  redes:
+    name: Agente de redes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: redes
+      - name: Tipos
+        run: npm run typecheck
+        working-directory: redes
+      - name: Pruebas de horas, piezas, comentarios y panel
+        run: npm test
+        working-directory: redes
