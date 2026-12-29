@@ -1,0 +1,36 @@
+name = "chiquizone-redes"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+# Worker aparte del asistente de WhatsApp (chiquizone-asistente): no comparte base, KV ni webhook con él.
+workers_dev = true
+preview_urls = false
+
+[vars]
+GRAPH_VERSION = "v23.0"
+# Página de Facebook Chiquizone. El ID de la cuenta de Instagram se lee de la página.
+FB_PAGE_ID = "61598314341257"
+# Dirección pública de este Worker: Instagram descarga las imágenes y videos desde /media.
+URL_PUBLICA = "https://chiquizone-redes.hola-0dc.workers.dev"
+MODELO = "claude-sonnet-5-6"
+# "aprobacion": Sant aprueba cada post y cada respuesta en /panel. "auto": las respuestas salen solas
+# (los posts siempre se aprueban). Decisión de Sant, 2026-12-29: empezar con aprobación.
+MODO_RESPUESTAS = "aprobacion"
+
+# Cada 5 minutos publica lo aprobado que ya tocó; cada 15 revisa comentarios.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chiquizone-redes"
+database_id = "PENDIENTE"
+migrations_dir = "migraciones"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "chiquizone-redes-media"
+
+# Secretos (con `wrangler secret put NOMBRE`, nunca aquí):
+# META_TOKEN (token permanente del usuario del sistema, con la página e Instagram asignados),
+# ANTHROPIC_API_KEY, ADMIN_TOKEN (subir piezas, 24+ caracteres), PANEL_TOKEN (entrar a /panel, 24+ caracteres)
+# y, opcional, AVISOS_NTFY (tema de ntfy.sh para avisos en el iPhone).
